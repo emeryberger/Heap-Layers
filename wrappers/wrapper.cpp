@@ -503,6 +503,18 @@ ATTRIBUTE_EXPORT void FLATTEN operator delete[] (void * ptr)
   CUSTOM_FREE (ptr);
 }
 
+// nothrow delete: the deallocation functions matching nothrow new. Without
+// them, these two calls bound to the C++ runtime's definitions instead.
+ATTRIBUTE_EXPORT void FLATTEN operator delete (void * ptr, const std::nothrow_t&) noexcept
+{
+  CUSTOM_FREE (ptr);
+}
+
+ATTRIBUTE_EXPORT void FLATTEN operator delete[] (void * ptr, const std::nothrow_t&) noexcept
+{
+  CUSTOM_FREE (ptr);
+}
+
 #if defined(__cpp_sized_deallocation) && __cpp_sized_deallocation >= 201309
 
 ATTRIBUTE_EXPORT void FLATTEN operator delete(void * ptr, size_t sz)
