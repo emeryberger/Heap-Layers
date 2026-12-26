@@ -38,6 +38,12 @@ jobs:
         if: runner.os == 'Linux'
         run: LD_PRELOAD=./examples/kingsley/build/libkingsley.so ls /tmp
 
+      - name: Test aligned_alloc (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          g++ -std=c++17 -Wall tests/test_aligned_alloc.cpp -o test_aligned_alloc -ldl
+          LD_PRELOAD=./examples/kingsley/build/libkingsley.so ./test_aligned_alloc
+
   # ── DieHard (external repo, Linux + macOS) ─────────────────────────
   diehard:
     strategy:

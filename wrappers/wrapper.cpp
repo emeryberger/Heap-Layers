@@ -264,11 +264,10 @@ extern "C" FLATTEN void * MYCDECL CUSTOM_ALIGNED_ALLOC(size_t alignment, size_t 
   throw()
 #endif
 {
-  // Per the man page: "The function aligned_alloc() is the same as
-  // memalign(), except for the added restriction that size should be
-  // a multiple of alignment."
-  if (alignment == 0 || (size % alignment) != 0) {
-    // C11: return NULL on violation (errno is unspecified).
+  // C11 required size to be a multiple of alignment, but C17 does not, and
+  // glibc has always accepted other sizes.
+  if (alignment == 0 || (alignment & (alignment - 1)) != 0) {
+    errno = EINVAL;
     return nullptr;
   }
   return CUSTOM_MEMALIGN(alignment, size);
